@@ -41,7 +41,7 @@ const (
 var CacheTTL = 15 * time.Second
 
 // Endpoints: alamat API luar. Hanya diganti oleh tes (server palsu); di produksi selalu alamat resmi.
-var Endpoints = struct{ PlasGate, Graph, Dialog string }{PlasGateURL, GraphURL, DialogURL}
+var Endpoints = struct{ PlasGate, Graph, Dialog, TGGateway string }{PlasGateURL, GraphURL, DialogURL, TGGatewayURL}
 
 var (
 	ErrSMSOff  = errors.New("SMS login is not available")
@@ -76,7 +76,7 @@ type Store struct {
 	Log  *slog.Logger
 	HTTP *http.Client
 	// Alamat API (diganti di tes).
-	PlasGateURL, GraphURL, DialogURL string
+	PlasGateURL, GraphURL, DialogURL, TGGatewayURL string
 
 	mu  sync.Mutex
 	cur *state
@@ -94,6 +94,8 @@ type state struct {
 	ai      aiState // kunci AI & Google Maps (ai.go)
 	google  googleState
 	apple   appleState
+	tgOn    bool // kode login lewat Telegram Gateway
+	tgKey   string
 }
 
 func (s *Store) client() *http.Client {
@@ -268,6 +270,9 @@ func (s *Store) read(ctx context.Context) (*state, error) {
 	if st.google, st.apple, err = s.readOAuth(ctx, s.Pool); err != nil {
 		return nil, err
 	}
+	if st.tgOn, st.tgKey, err = s.readTGGateway(ctx, s.Pool); err != nil {
+		return nil, err
+	}
 	return st, nil
 }
 
@@ -409,7 +414,9 @@ type View struct {
 		BotSet   bool   `json:"bot_set"` // diatur di .env (TELEGRAM_BOT_TOKEN), perlu restart
 		Username string `json:"username"`
 	} `json:"telegram"`
-	Production bool `json:"production"`
+	TGGateway  TGGatewayView `json:"tg_gateway"`
+	OTPLimits  OTPLimitsView `json:"otp_limits"`
+	Production bool          `json:"production"`
 }
 
 func (s *Store) View(ctx context.Context) (View, error) {
@@ -442,6 +449,9 @@ func (s *Store) View(ctx context.Context) (View, error) {
 		return v, err
 	}
 	v.Telegram.BotSet, v.Telegram.Username = s.Def.TelegramSet, s.Def.TelegramUsername
+	if v.TGGateway, v.OTPLimits, err = s.tgView(ctx, st); err != nil {
+		return v, err
+	}
 	return v, nil
 }
 

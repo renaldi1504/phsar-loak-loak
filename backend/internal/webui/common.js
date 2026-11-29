@@ -201,20 +201,20 @@ function errMsg(e) {
 // ---- Login (Telegram / SMS) ----
 const loginT = {
   en: {loginTitle: 'Sign in', loginSub: 'Use the same account as the Phsar app.', tg: 'Continue with Telegram', or: 'or',
-    phone: 'Phone number', sendCode: 'Send SMS code', code: '6-digit code', verify: 'Sign in', waitingTg: 'Open Telegram and tap Start in the bot…',
-    err_not_admin: 'This account is not a Phsar admin.', tgExpired: 'The Telegram link expired. Try again.', codeSent: 'Code sent. (Development: the code is in the server log.)', loginAgain: 'Please sign in again.',
+    phone: 'Phone number', sendCode: 'Send code', code: '6-digit code', verify: 'Sign in', waitingTg: 'Open Telegram and tap Start in the bot…',
+    err_not_admin: 'This account is not a Phsar admin.', tgExpired: 'The Telegram link expired. Try again.', codeSent: 'Code sent. (Development: the code is in the server log.)', usePhone: 'Use phone number instead', codeSentTg: 'Code sent to Telegram on this number. Open Telegram to see it.', codeSentSms: 'Code sent by SMS.', sendBySMS: 'No Telegram? Send the code by SMS', resendIn: 'Send again in {s}s', resend: 'Send code again', err_sms_cap_reached: 'SMS codes are used up for today. Please continue with Telegram, Google or Facebook.', err_otp_country: 'Login codes work only for Cambodian numbers (+855). Please use Telegram, Google or Facebook.', loginAgain: 'Please sign in again.',
     err_otp_invalid: 'Wrong or expired code.', err_otp_too_soon: 'Wait a minute before requesting another code.', err_phone_invalid: 'Invalid phone number.',
     err_telegram_disabled: 'Telegram login is not configured on this server.', err_otp_rate_limited: 'Too many codes requested. Try again later.',
     gg: 'Continue with Google', err_google_cancelled: 'Google sign-in was cancelled.', err_google_failed: 'Google sign-in failed. Please try again.', err_google_expired: 'The Google sign-in took too long. Please try again.', err_google_disabled: 'Google sign-in is not available yet.', fb: 'Continue with Facebook', err_facebook_cancelled: 'Facebook login was cancelled.', err_facebook_failed: 'Facebook login failed. Please try again.', err_facebook_expired: 'The Facebook login took too long. Please try again.', err_facebook_disabled: 'Facebook login is not available yet.', err_sms_failed: 'The SMS could not be sent right now. Try again or use Telegram.', err_sms_disabled: 'SMS login is not available yet. Please continue with Telegram.', err_user_suspended: 'This account is suspended.'},
   km: {loginTitle: 'ចូលគណនី', loginSub: 'ប្រើគណនីដូចកម្មវិធី Phsar។', tg: 'បន្តជាមួយ Telegram', or: 'ឬ',
-    phone: 'លេខទូរស័ព្ទ', sendCode: 'ផ្ញើលេខកូដ SMS', code: 'លេខកូដ 6 ខ្ទង់', verify: 'ចូល', waitingTg: 'បើក Telegram ហើយចុច Start ក្នុងបូត…',
-    err_not_admin: 'គណនីនេះមិនមែនជាអ្នកគ្រប់គ្រង Phsar ទេ។', tgExpired: 'តំណ Telegram ផុតកំណត់។ សូមព្យាយាមម្តងទៀត។', codeSent: 'បានផ្ញើលេខកូដ។', loginAgain: 'សូមចូលម្តងទៀត។',
+    phone: 'លេខទូរស័ព្ទ', sendCode: 'ផ្ញើលេខកូដ', code: 'លេខកូដ 6 ខ្ទង់', verify: 'ចូល', waitingTg: 'បើក Telegram ហើយចុច Start ក្នុងបូត…',
+    err_not_admin: 'គណនីនេះមិនមែនជាអ្នកគ្រប់គ្រង Phsar ទេ។', tgExpired: 'តំណ Telegram ផុតកំណត់។ សូមព្យាយាមម្តងទៀត។', codeSent: 'បានផ្ញើលេខកូដ។', usePhone: 'ប្រើលេខទូរស័ព្ទជំនួស', codeSentTg: 'បានផ្ញើលេខកូដទៅ Telegram របស់លេខនេះ។ បើក Telegram ដើម្បីមើល។', codeSentSms: 'បានផ្ញើលេខកូដតាម SMS។', sendBySMS: 'គ្មាន Telegram? ផ្ញើលេខកូដតាម SMS', resendIn: 'ផ្ញើម្តងទៀតក្នុង {s} វិនាទី', resend: 'ផ្ញើលេខកូដម្តងទៀត', err_sms_cap_reached: 'លេខកូដ SMS ថ្ងៃនេះអស់ហើយ។ សូមបន្តជាមួយ Telegram, Google ឬ Facebook។', err_otp_country: 'លេខកូដចូលប្រើបានតែលេខកម្ពុជា (+855)។ សូមប្រើ Telegram, Google ឬ Facebook។', loginAgain: 'សូមចូលម្តងទៀត។',
     err_otp_invalid: 'លេខកូដខុស ឬផុតកំណត់។', err_otp_too_soon: 'សូមរង់ចាំមួយនាទីមុនស្នើលេខកូដថ្មី។', err_phone_invalid: 'លេខទូរស័ព្ទមិនត្រឹមត្រូវ។',
     err_telegram_disabled: 'មិនទាន់កំណត់ការចូលតាម Telegram។', err_otp_rate_limited: 'ស្នើលេខកូដច្រើនពេក។ សូមព្យាយាមពេលក្រោយ។',
     gg: 'បន្តជាមួយ Google', err_google_cancelled: 'បានបោះបង់ការចូលតាម Google។', err_google_failed: 'ការចូលតាម Google បរាជ័យ។ សូមព្យាយាមម្តងទៀត។', err_google_expired: 'ការចូលតាម Google យូរពេក។ សូមព្យាយាមម្តងទៀត។', err_google_disabled: 'មិនទាន់អាចចូលតាម Google បានទេ។', fb: 'បន្តជាមួយ Facebook', err_facebook_cancelled: 'បានបោះបង់ការចូលតាម Facebook។', err_facebook_failed: 'ការចូលតាម Facebook បរាជ័យ។ សូមព្យាយាមម្តងទៀត។', err_facebook_expired: 'ការចូលតាម Facebook យូរពេក។ សូមព្យាយាមម្តងទៀត។', err_facebook_disabled: 'មិនទាន់អាចចូលតាម Facebook បានទេ។', err_sms_failed: 'មិនអាចផ្ញើ SMS ឥឡូវនេះទេ។ សូមព្យាយាមម្តងទៀត ឬប្រើ Telegram។', err_sms_disabled: 'មិនទាន់អាចចូលដោយ SMS បានទេ។ សូមបន្តជាមួយ Telegram។', err_user_suspended: 'គណនីនេះត្រូវបានផ្អាក។'},
   zh: {loginTitle: '登录', loginSub: '使用与 Phsar App 相同的账号。', tg: '使用 Telegram 继续', or: '或',
-    phone: '手机号', sendCode: '发送短信验证码', code: '6 位验证码', verify: '登录', waitingTg: '请打开 Telegram 并在机器人中点击 Start…',
-    err_not_admin: '此账号不是 Phsar 管理员。', tgExpired: 'Telegram 链接已过期，请重试。', codeSent: '验证码已发送。', loginAgain: '请重新登录。',
+    phone: '手机号', sendCode: '发送验证码', code: '6 位验证码', verify: '登录', waitingTg: '请打开 Telegram 并在机器人中点击 Start…',
+    err_not_admin: '此账号不是 Phsar 管理员。', tgExpired: 'Telegram 链接已过期，请重试。', codeSent: '验证码已发送。', usePhone: '改用手机号', codeSentTg: '验证码已发送到该号码的 Telegram，请打开 Telegram 查看。', codeSentSms: '验证码已通过短信发送。', sendBySMS: '没有 Telegram？用短信发送验证码', resendIn: '{s} 秒后可重新发送', resend: '重新发送验证码', err_sms_cap_reached: '今日短信验证码已用完，请使用 Telegram、Google 或 Facebook 继续。', err_otp_country: '登录验证码仅支持柬埔寨号码（+855），请使用 Telegram、Google 或 Facebook。', loginAgain: '请重新登录。',
     err_otp_invalid: '验证码错误或已过期。', err_otp_too_soon: '请稍等一分钟再获取验证码。', err_phone_invalid: '手机号无效。',
     err_telegram_disabled: '服务器未配置 Telegram 登录。', err_otp_rate_limited: '验证码请求过多，请稍后再试。',
     gg: '使用 Google 继续', err_google_cancelled: '已取消 Google 登录。', err_google_failed: 'Google 登录失败，请重试。', err_google_expired: 'Google 登录超时，请重试。', err_google_disabled: '暂不支持 Google 登录。', fb: '使用 Facebook 继续', err_facebook_cancelled: '已取消 Facebook 登录。', err_facebook_failed: 'Facebook 登录失败，请重试。', err_facebook_expired: 'Facebook 登录超时，请重试。', err_facebook_disabled: '暂不支持 Facebook 登录。', err_sms_failed: '短信暂时无法发送，请重试或使用 Telegram。', err_sms_disabled: '暂不支持短信登录，请使用 Telegram 继续。', err_user_suspended: '此账号已被停用。'},
@@ -245,11 +245,14 @@ function loginView(title) {
     <p class="muted hidden" id="tgWait">${t('waitingTg')}</p>` : ''}
     ${m.gg ? `<button class="gg" id="ggBtn" type="button">${ggIcon}${t('gg')}</button>` : ''}
     ${m.fb ? `<button class="fb" id="fbBtn" type="button">${fbIcon}${t('fb')}</button>` : ''}
-    ${(m.tg || m.fb || m.gg) && m.sms ? `<div class="or">${t('or')}</div>` : ''}
-    ${m.sms ? `<label>${t('phone')}<input id="phone" inputmode="tel" autocomplete="tel" placeholder="012 345 678"></label>
-    <button id="sendBtn" type="button">${t('sendCode')}</button>
-    <label>${t('code')}<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
-    <button class="primary" id="verifyBtn" type="button">${t('verify')}</button>` : ''}
+    ${m.sms ? `<details class="phonelogin" id="phoneBox" ${m.tg || m.fb || m.gg ? '' : 'open'}><summary>${t('usePhone')}</summary>
+      <label>${t('phone')}<input id="phone" inputmode="tel" autocomplete="tel" placeholder="012 345 678"></label>
+      <button id="sendBtn" type="button">${t('sendCode')}</button>
+      <p class="muted small hidden" id="otpNote" role="status"></p>
+      <div class="hidden" id="codeBox"><label>${t('code')}<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+      <button class="primary" id="verifyBtn" type="button">${t('verify')}</button>
+      <p class="small otpmore"><button type="button" class="linkbtn" id="resendBtn" disabled></button></p></div>
+    </details>` : ''}
   </section>`;
 }
 function bindLogin(onDone) {
@@ -273,9 +276,26 @@ function bindLogin(onDone) {
     } catch (e) { toast(errMsg(e), 'error'); }
   };
   if (!$('#sendBtn')) return;
-  $('#sendBtn').onclick = async () => {
-    try { await authPost('/otp/request', {phone: $('#phone').value}); toast(t('codeSent')); $('#code').focus(); } catch (e) { toast(errMsg(e), 'error'); }
+  // Kode dikirim ke Telegram nomor itu dulu (gratis untuk Phsar hampir), SMS hanya cadangan / kalau diminta.
+  const send = async channel => {
+    const b = channel ? $('#resendBtn') : $('#sendBtn');
+    b.disabled = true;
+    try {
+      const r = await authPost('/otp/request', {phone: $('#phone').value, channel: channel || ''});
+      const note = $('#otpNote');
+      note.textContent = t(r.channel === 'telegram' ? 'codeSentTg' : 'codeSentSms'); note.classList.remove('hidden');
+      $('#codeBox').classList.remove('hidden'); $('#sendBtn').classList.add('hidden'); $('#code').focus();
+      const rb = $('#resendBtn'), smsNext = r.channel === 'telegram' && r.sms_available;
+      let left = r.resend_after || 60;
+      clearInterval(bindLogin.tick);
+      const draw = () => { rb.disabled = left > 0; rb.textContent = left > 0 ? t('resendIn', {s: left}) : t(smsNext ? 'sendBySMS' : 'resend'); };
+      draw();
+      bindLogin.tick = setInterval(() => { left--; draw(); if (left <= 0) clearInterval(bindLogin.tick); }, 1000);
+      rb.onclick = () => send(smsNext ? 'sms' : '');
+    } catch (e) { b.disabled = false; toast(errMsg(e), 'error'); }
   };
+  $('#sendBtn').onclick = () => send('');
+  $('#phone').onkeydown = e => { if (e.key === 'Enter') send(''); };
   $('#verifyBtn').onclick = async () => {
     try { useSession(await authPost('/otp/verify', {phone: $('#phone').value, code: $('#code').value})); onDone(); } catch (e) { toast(errMsg(e), 'error'); }
   };

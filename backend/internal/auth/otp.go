@@ -4,7 +4,9 @@ import (
 	"context"
 	"crypto/subtle"
 	"errors"
+	"fmt"
 	"log/slog"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -16,7 +18,17 @@ const (
 	otpTTL         = 5 * time.Minute
 	otpCooldown    = 60 * time.Second
 	otpMaxPerHour  = 5
+	otpMaxPerDay   = 10 // per nomor
+	otpIPPerHour   = 10 // per alamat IP (semua nomor)
+	otpIPPerDay    = 30
 	otpMaxAttempts = 5
+	otpCapWarnPct  = 80 // notifikasi super admin saat SMS hari ini mencapai 80% batas harian
+)
+
+// Kanal pengiriman kode.
+const (
+	ChannelTelegram = "telegram"
+	ChannelSMS      = "sms"
 )
 
 var (
@@ -25,7 +37,28 @@ var (
 	ErrOTPInvalid   = errors.New("kode salah atau sudah kedaluwarsa")
 	ErrOTPExhausted = errors.New("terlalu banyak percobaan, minta kode baru")
 	ErrSMSFailed    = errors.New("SMS tidak bisa dikirim sekarang, coba lagi atau pakai Telegram")
+	ErrSMSCap       = errors.New("kuota SMS hari ini habis, masuk lewat Telegram / Google / Facebook")
+	ErrOTPCountry   = errors.New("kode login hanya untuk nomor Kamboja (+855)")
 )
+
+// TelegramCoder: pengirim kode login lewat Telegram Gateway + batas SMS harian (diatur super admin).
+type TelegramCoder interface {
+	TelegramOTPEnabled(ctx context.Context) bool
+	SendTelegramCode(ctx context.Context, phone, code string, ttl time.Duration) error
+	SMSDailyCap(ctx context.Context) int
+}
+
+// UseTelegramCoder memasang Telegram Gateway (kode login lebih murah dari SMS).
+func (s *Service) UseTelegramCoder(t TelegramCoder) { s.tgc = t }
+
+// PhoneLoginEnabled: login dengan nomor HP tersedia (kode lewat Telegram dan/atau SMS).
+func (s *Service) PhoneLoginEnabled(ctx context.Context) bool {
+	return s.SMSEnabled(ctx) || s.telegramOTP(ctx)
+}
+
+func (s *Service) telegramOTP(ctx context.Context) bool {
+	return s.tgc != nil && s.tgc.TelegramOTPEnabled(ctx)
+}
 
 // SMSSender mengirim SMS. Provider sungguhan (lokal Kamboja / Twilio) ditambahkan nanti.
 type SMSSender interface {
@@ -76,31 +109,81 @@ var otpText = map[string]string{
 	"zh": "Phsar 验证码：%s，5 分钟内有效。请勿告诉任何人。",
 }
 
-// RequestOTP mengirim kode 6 digit ke nomor HP.
-func (s *Service) RequestOTP(ctx context.Context, rawPhone, lang string, c ClientInfo) (string, error) {
+// RequestOTP mengirim kode 6 digit ke nomor HP. Hemat SMS: kalau Telegram Gateway aktif, kode dikirim ke
+// Telegram nomor itu dulu; SMS hanya cadangan (nomor tanpa Telegram) atau kalau pengguna minta (channel "sms").
+// Mengembalikan nomor ternormalisasi dan kanal yang dipakai.
+func (s *Service) RequestOTP(ctx context.Context, rawPhone, lang, want string, c ClientInfo) (string, string, error) {
 	phone, err := NormalizePhone(rawPhone)
 	if err != nil {
-		return "", err
+		return "", "", err
+	}
+	if !strings.HasPrefix(phone, "+855") {
+		return "", "", ErrOTPCountry
 	}
 	var last *time.Time
-	var lastHour int
+	var lastHour, lastDay int
 	if err := s.pool.QueryRow(ctx, `
-		SELECT max(created_at), count(*) FILTER (WHERE created_at > now() - interval '1 hour')
-		FROM otp_codes WHERE phone = $1 AND purpose = 'login'`, phone).Scan(&last, &lastHour); err != nil {
-		return "", err
+		SELECT max(created_at), count(*) FILTER (WHERE created_at > now() - interval '1 hour'), count(*)
+		FROM otp_codes WHERE phone = $1 AND purpose = 'login' AND created_at > now() - interval '24 hours'`, phone).Scan(&last, &lastHour, &lastDay); err != nil {
+		return "", "", err
 	}
 	if last != nil && s.now().Sub(*last) < otpCooldown {
-		return "", ErrOTPTooSoon
+		return "", "", ErrOTPTooSoon
 	}
-	if lastHour >= otpMaxPerHour {
+	if lastHour >= otpMaxPerHour || lastDay >= otpMaxPerDay {
 		s.recordAttempt(ctx, phone, c, false, "otp_rate_limited")
-		return "", ErrOTPTooMany
+		return "", "", ErrOTPTooMany
+	}
+	ip := c.ipOrNil()
+	// Batas per IP hanya untuk alamat publik: kalau proxy salah atur (semua orang tampak dari IP Docker/LAN),
+	// pembeli tidak ikut terkunci bersama.
+	if ip != nil && ip.IsGlobalUnicast() && !ip.IsPrivate() {
+		var ipHour, ipDay int
+		if err := s.pool.QueryRow(ctx, `
+			SELECT count(*) FILTER (WHERE created_at > now() - interval '1 hour'), count(*)
+			FROM otp_codes WHERE ip = $1 AND created_at > now() - interval '24 hours'`, ip).Scan(&ipHour, &ipDay); err != nil {
+			return "", "", err
+		}
+		if ipHour >= otpIPPerHour || ipDay >= otpIPPerDay {
+			s.recordAttempt(ctx, phone, c, false, "otp_ip_limited")
+			return "", "", ErrOTPTooMany
+		}
 	}
 	code := randomDigits(6)
-	if _, err := s.pool.Exec(ctx, `
-		INSERT INTO otp_codes (phone, code_hash, purpose, channel, expires_at) VALUES ($1, $2, 'login', 'sms', $3)`,
-		phone, s.otpHash(phone, code), s.now().Add(otpTTL)); err != nil {
-		return "", err
+	channel := ChannelSMS
+	if want != ChannelSMS && s.telegramOTP(ctx) {
+		channel = ChannelTelegram
+	}
+	var id string
+	if err := s.pool.QueryRow(ctx, `
+		INSERT INTO otp_codes (phone, code_hash, purpose, channel, expires_at, ip) VALUES ($1, $2, 'login', $3, $4, $5) RETURNING id`,
+		phone, s.otpHash(phone, code), channel, s.now().Add(otpTTL), ip).Scan(&id); err != nil {
+		return "", "", err
+	}
+	drop := func() { _, _ = s.pool.Exec(ctx, `DELETE FROM otp_codes WHERE id = $1`, id) }
+	if channel == ChannelTelegram {
+		err := s.tgc.SendTelegramCode(ctx, phone, code, otpTTL)
+		if err == nil {
+			return phone, channel, nil
+		}
+		s.log.Warn("kode Telegram tidak terkirim, coba SMS", "err", err)
+		if !s.SMSEnabled(ctx) {
+			drop()
+			return "", "", ErrSMSFailed
+		}
+		channel = ChannelSMS
+		if _, err := s.pool.Exec(ctx, `UPDATE otp_codes SET channel = 'sms' WHERE id = $1`, id); err != nil {
+			drop()
+			return "", "", err
+		}
+	}
+	if !s.SMSEnabled(ctx) {
+		drop()
+		return "", "", ErrSMSFailed
+	}
+	if err := s.checkSMSCap(ctx, id); err != nil {
+		drop()
+		return "", "", err
 	}
 	tmpl, ok := otpText[lang]
 	if !ok {
@@ -108,10 +191,41 @@ func (s *Service) RequestOTP(ctx context.Context, rawPhone, lang string, c Clien
 	}
 	if err := s.smsSender().Send(ctx, phone, sprintf(tmpl, code)); err != nil {
 		s.log.Error("SMS OTP gagal dikirim", "err", err)
-		_, _ = s.pool.Exec(ctx, `DELETE FROM otp_codes WHERE phone = $1 AND created_at > now() - interval '1 minute' AND purpose = 'login'`, phone)
-		return "", ErrSMSFailed
+		drop()
+		return "", "", ErrSMSFailed
 	}
-	return phone, nil
+	return phone, channel, nil
+}
+
+// checkSMSCap: batas total SMS kode login per hari (zona Phnom Penh) untuk seluruh Phsar. Baris kode ini
+// sendiri (self) ikut terhitung. Saat 80% terlampaui, super admin diberi tahu sekali sehari.
+func (s *Service) checkSMSCap(ctx context.Context, self string) error {
+	if s.tgc == nil {
+		return nil
+	}
+	limit := s.tgc.SMSDailyCap(ctx)
+	if limit <= 0 {
+		return nil
+	}
+	var n int
+	if err := s.pool.QueryRow(ctx, `SELECT count(*) FROM otp_codes WHERE channel = 'sms' AND id <> $1
+		AND created_at >= date_trunc('day', now() AT TIME ZONE 'Asia/Phnom_Penh') AT TIME ZONE 'Asia/Phnom_Penh'`, self).Scan(&n); err != nil {
+		return err
+	}
+	if n >= limit {
+		return ErrSMSCap
+	}
+	if (n+1)*100 >= limit*otpCapWarnPct {
+		_, err := s.pool.Exec(ctx, `
+			SELECT notify_admins('integration.configure', 'admin.sms_cap', jsonb_build_object('note', $1::text), '#/integrations')
+			WHERE NOT EXISTS (SELECT 1 FROM notifications WHERE kind = 'admin.sms_cap'
+				AND created_at >= date_trunc('day', now() AT TIME ZONE 'Asia/Phnom_Penh') AT TIME ZONE 'Asia/Phnom_Penh')`,
+			fmt.Sprintf("%d/%d", n+1, limit))
+		if err != nil {
+			s.log.Warn("notifikasi batas SMS gagal", "err", err)
+		}
+	}
+	return nil
 }
 
 // VerifyOTP memeriksa kode lalu membuat sesi. User baru dibuat otomatis.

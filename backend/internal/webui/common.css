@@ -48,6 +48,8 @@ button:disabled{opacity:.4;cursor:default}
 .lang button{min-height:32px;padding:0 10px;border:0;background:transparent;font-weight:600;font-size:13px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--pink)}
 .login{max-width:420px;margin:40px auto}
+.phonelogin>summary{cursor:pointer;color:var(--muted);font-size:14px;text-align:center;list-style:none;padding:6px;text-decoration:underline;text-underline-offset:3px}.phonelogin>summary::-webkit-details-marker{display:none}.phonelogin[open]>summary{margin-bottom:4px}
+.phonelogin>label,.phonelogin>button,.phonelogin>p,.phonelogin>div{display:flex;margin-top:12px}.phonelogin>label{flex-direction:column}.phonelogin>button{width:100%;justify-content:center}.phonelogin>p{display:block}#codeBox{display:flex;flex-direction:column;gap:12px}#codeBox.hidden{display:none}.linkbtn{background:none;border:0;padding:4px 0;min-height:0;color:var(--pink,#d6336c);text-decoration:underline;cursor:pointer;font:inherit}.linkbtn:disabled{color:var(--muted);text-decoration:none;cursor:default}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.or:before,.or:after{content:'';flex:1;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:8px}td{padding:10px 8px;border-top:1px solid var(--line)}
 .btn.primary{background:var(--pink);border-color:var(--pink);color:#fff}

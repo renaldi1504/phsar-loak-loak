@@ -56,13 +56,14 @@ type Budget struct {
 	DailyLimit   int        `json:"daily_limit"`    // Gemini gratis: batas permintaan per hari yang terlihat di AI Studio (0 = tidak diisi)
 }
 
-var usageProviders = []string{"anthropic", "gemini", "plasgate"}
+var usageProviders = []string{"anthropic", "gemini", "plasgate", "tg_gateway"}
 
 func defaultBudgets() map[string]Budget {
 	return map[string]Budget{
-		"anthropic": {WarnBelowUSD: "2", PriceIn: "1", PriceOut: "5"},
-		"gemini":    {PriceIn: "0", PriceOut: "0"},
-		"plasgate":  {WarnBelowUSD: "2", PricePerSMS: "0.03"},
+		"anthropic":  {WarnBelowUSD: "2", PriceIn: "1", PriceOut: "5"},
+		"gemini":     {PriceIn: "0", PriceOut: "0"},
+		"plasgate":   {WarnBelowUSD: "2", PricePerSMS: "0.03"},
+		"tg_gateway": {WarnBelowUSD: "2", PricePerSMS: "0.01"},
 	}
 }
 
@@ -243,9 +244,10 @@ func (s *Store) alertsFrom(ctx context.Context, list []ProviderUsage) []Alert {
 	if !ai.Ready() {
 		out = append(out, Alert{Provider: "ai", Level: "warn", Code: "no_ai"})
 	}
-	smsOn := s.load(ctx).smsMode == SMSPlasGate
+	st := s.load(ctx)
+	smsOn := st.smsMode == SMSPlasGate
 	for _, pu := range list {
-		active := map[string]bool{"anthropic": ai.AnthropicKey != "", "gemini": ai.GeminiKey != "", "plasgate": smsOn}[pu.Provider]
+		active := map[string]bool{"anthropic": ai.AnthropicKey != "", "gemini": ai.GeminiKey != "", "plasgate": smsOn, "tg_gateway": st.tgOn}[pu.Provider]
 		if !active {
 			continue
 		}

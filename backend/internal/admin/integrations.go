@@ -197,3 +197,46 @@ func (h *Handler) integrationsSaveBudget(w http.ResponseWriter, r *http.Request)
 		writeErr(w, http.StatusInternalServerError, "internal", "could not save settings")
 	}
 }
+
+// ---- Telegram Gateway (kode login lewat Telegram) & batas SMS harian ----
+
+func (h *Handler) integrationsSaveTGGateway(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		integ.TGGatewayInput
+		MFACode string `json:"mfa_code"`
+	}
+	if !decode(w, r, &in) || !stepUp(w, r, in.MFACode, h.Integrations.ConfirmMFA) {
+		return
+	}
+	h.integrationsReply(w, r, h.Integrations.Store.SaveTGGateway(r.Context(), actor(r), in.TGGatewayInput))
+}
+
+func (h *Handler) integrationsTestTGGateway(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		Phone string `json:"phone"`
+	}
+	if !decode(w, r, &in) {
+		return
+	}
+	phone, err := auth.NormalizePhone(in.Phone)
+	if err != nil {
+		writeFieldErr(w, "test_phone")
+		return
+	}
+	res, err := h.Integrations.Store.TestTGGateway(r.Context(), actor(r), phone)
+	if err != nil {
+		h.integrationsReply(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, res)
+}
+
+func (h *Handler) integrationsSaveOTPLimits(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		SMSDailyCap int `json:"sms_daily_cap"`
+	}
+	if !decode(w, r, &in) {
+		return
+	}
+	h.integrationsReply(w, r, h.Integrations.Store.SaveOTPLimits(r.Context(), actor(r), in.SMSDailyCap))
+}

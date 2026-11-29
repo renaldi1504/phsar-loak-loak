@@ -97,6 +97,7 @@ func NewRouter(cfg config.Config, log *slog.Logger, pool *pgxpool.Pool, authSvc 
 	}
 	logins := NewIntegrations(cfg, log, pool)
 	authSvc.UseSMSGateway(logins)
+	authSvc.UseTelegramCoder(logins) // kode login lewat Telegram dulu, SMS cadangan
 	authSvc.UseFacebook(logins)
 	authSvc.UseGoogle(logins)
 	authSvc.UseApple(logins) // hanya aplikasi iPhone (tidak ada tombol di website)
@@ -206,7 +207,7 @@ func NewRouter(cfg config.Config, log *slog.Logger, pool *pgxpool.Pool, authSvc 
 
 	// Seller Center web
 	r.Get("/ui/config.js", webui.ConfigJS(logins.Maps, func(ctx context.Context) map[string]bool {
-		return map[string]bool{"telegram": cfg.TelegramMode != "off", "sms": authSvc.SMSEnabled(ctx), "facebook": authSvc.FacebookEnabled(ctx), "google": authSvc.GoogleEnabled(ctx)}
+		return map[string]bool{"telegram": cfg.TelegramMode != "off", "sms": authSvc.PhoneLoginEnabled(ctx), "facebook": authSvc.FacebookEnabled(ctx), "google": authSvc.GoogleEnabled(ctx)}
 	}))
 	r.Handle("/ui/*", webui.Assets())
 	r.Route("/seller", func(r chi.Router) {

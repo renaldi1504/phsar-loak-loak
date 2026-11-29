@@ -109,21 +109,23 @@ func (s *Service) HandleMe(w http.ResponseWriter, r *http.Request) {
 
 func (s *Service) handleOTPRequest(w http.ResponseWriter, r *http.Request) {
 	var in struct {
-		Phone string `json:"phone"`
+		Phone   string `json:"phone"`
+		Channel string `json:"channel"` // "" = otomatis (Telegram dulu) · "sms" = minta lewat SMS
 	}
 	if !decode(w, r, &in) {
 		return
 	}
-	if !s.SMSEnabled(r.Context()) {
+	if !s.PhoneLoginEnabled(r.Context()) {
 		writeErr(w, http.StatusServiceUnavailable, "sms_disabled", "SMS login is not available yet. Please continue with Telegram.")
 		return
 	}
-	phone, err := s.RequestOTP(r.Context(), in.Phone, string(i18n.From(r.Context())), client(r, ""))
+	phone, channel, err := s.RequestOTP(r.Context(), in.Phone, string(i18n.From(r.Context())), in.Channel, client(r, ""))
 	if err != nil {
 		s.fail(w, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"phone": phone, "expires_in": int(otpTTL.Seconds()), "resend_after": int(otpCooldown.Seconds())})
+	writeJSON(w, http.StatusOK, map[string]any{"phone": phone, "channel": channel, "sms_available": s.SMSEnabled(r.Context()),
+		"expires_in": int(otpTTL.Seconds()), "resend_after": int(otpCooldown.Seconds())})
 }
 
 func (s *Service) handleOTPVerify(w http.ResponseWriter, r *http.Request, audience string) {
@@ -224,6 +226,8 @@ func (s *Service) fail(w http.ResponseWriter, err error) {
 		ErrMFAAlreadyEnrolled: {http.StatusConflict, "mfa_enrolled"},
 		ErrMFAUnavailable:     {http.StatusServiceUnavailable, "mfa_unavailable"},
 		ErrSMSFailed:          {http.StatusBadGateway, "sms_failed"},
+		ErrSMSCap:             {http.StatusTooManyRequests, "sms_cap_reached"},
+		ErrOTPCountry:         {http.StatusBadRequest, "otp_country"},
 		ErrFacebookDisabled:   {http.StatusServiceUnavailable, "facebook_disabled"},
 		ErrFacebookFailed:     {http.StatusUnauthorized, "facebook_failed"},
 		ErrGoogleDisabled:     {http.StatusForbidden, "google_disabled"},

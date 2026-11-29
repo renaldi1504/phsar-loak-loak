@@ -43,7 +43,7 @@ func (h *Handler) loginMethods(ctx context.Context, lang string) string {
 	if h.Logins != nil && h.Logins.FacebookEnabled(ctx) {
 		m = append(m, "Facebook")
 	}
-	if h.Logins == nil || h.Logins.SMSEnabled(ctx) || len(m) == 0 {
+	if h.Logins == nil || h.Logins.PhoneLoginEnabled(ctx) || len(m) == 0 {
 		m = append(m, T(lang, "sl_phone"))
 	}
 	if len(m) == 1 {

@@ -41,6 +41,7 @@ type Service struct {
 	sms    SMSSender
 	smsSet bool           // SetSMSSender dipanggil (tes) → selalu dipakai
 	gw     SMSGateway     // provider SMS yang diatur admin (paket integ)
+	tgc    TelegramCoder  // kode login lewat Telegram Gateway + batas SMS harian
 	fb     FacebookConfig // Login Facebook (paket integ)
 	google GoogleConfig   // Login Google (paket integ)
 	apple  AppleConfig    // Sign in with Apple — aplikasi iPhone (paket integ)
@@ -236,9 +237,16 @@ func (s *Service) Refresh(ctx context.Context, refresh string, c ClientInfo) (To
 			revokedIdle = true
 			return nil
 		}
+		// Sesi bergeser (sliding): pembeli & seller yang rutin membuka Phsar tidak perlu login (dan kode SMS) lagi.
+		// Admin tidak — sesinya tetap 8 jam sejak login.
+		if ttl, ok := sessionTTL[audience]; ok && audience != "admin" {
+			if n := s.now().Add(ttl); n.After(exp) {
+				exp = n
+			}
+		}
 		next := randomToken(32)
-		if _, err := tx.Exec(ctx, `UPDATE sessions SET refresh_token_hash = $2, last_seen_at = now(), ip = coalesce($3, ip) WHERE id = $1`,
-			sid, sha256Hex(next), c.ipOrNil()); err != nil {
+		if _, err := tx.Exec(ctx, `UPDATE sessions SET refresh_token_hash = $2, last_seen_at = now(), ip = coalesce($3, ip), expires_at = $4 WHERE id = $1`,
+			sid, sha256Hex(next), c.ipOrNil(), exp); err != nil {
 			return err
 		}
 		pair, err = s.tokenPair(ctx, tx, userID, audience, sid, next, exp, false)

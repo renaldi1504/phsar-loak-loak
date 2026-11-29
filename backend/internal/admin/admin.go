@@ -129,7 +129,10 @@ func (h *Handler) Routes() http.Handler {
 			p.Put("/google", h.integrationsSaveGoogle)
 			p.Post("/google/test", h.integrationsTestGoogle)
 			p.Put("/apple", h.integrationsSaveApple)
-			p.Put("/ai", h.integrationsSaveAI) // AI: Anthropic utama, Gemini cadangan
+			p.Put("/tg-gateway", h.integrationsSaveTGGateway) // kode login lewat Telegram (hemat SMS)
+			p.Post("/tg-gateway/test", h.integrationsTestTGGateway)
+			p.Put("/otp-limits", h.integrationsSaveOTPLimits) // batas SMS kode login per hari
+			p.Put("/ai", h.integrationsSaveAI)                // AI: Anthropic utama, Gemini cadangan
 			p.Post("/ai/test", h.integrationsTestAI)
 			p.Put("/maps", h.integrationsSaveMaps)
 			p.Get("/usage", h.integrationsUsage) // pemakaian & pengingat saldo

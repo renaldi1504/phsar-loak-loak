@@ -18,6 +18,12 @@ addStrings({
     lgGGRedirects: 'Authorized redirect URIs — add all of these in the OAuth client', lgGGOrigins: 'Authorized JavaScript origins', lgSaveGG: 'Save Google settings', lgTestGG: 'Test Client ID & Secret',
     lgAP: 'Sign in with Apple — iPhone app (later)', lgAPNote: 'Only for the iPhone app. There is no Apple button on the website. Turn it on when the Flutter app is ready and an Apple Developer account exists.',
     lgAPEnable: 'Allow Sign in with Apple in the iPhone app', lgAPIDs: 'Bundle ID of the iPhone app', lgSaveAP: 'Save Apple settings',
+    lgTG: 'Login codes on Telegram (Telegram Gateway)', lgTGDesc: 'Saves SMS: the login code goes to the Telegram account of that phone number first (about $0.01 each). SMS is only used when the number has no Telegram, or when the user taps “Send by SMS”.',
+    lgTGEnable: 'Send login codes on Telegram first', lgTGToken: 'API token', lgTGKeep: 'Saved — ends with {h}. Leave empty to keep.', lgTGNew: 'gateway.telegram.org → Account → API',
+    lgTGHelp: 'Sign in at gateway.telegram.org with the Telegram number that owns Phsar, add balance, then copy the API token. A test to your own number is free.',
+    lgSaveTG: 'Save Telegram settings', lgTestTG: 'Send test code on Telegram', lgTGToday: 'Codes on Telegram today', lgSMSToday: 'SMS codes today',
+    lgCap: 'SMS limit per day (whole Phsar)', lgCapHint: '0 = no limit. Super admins get a notification at 80%. At the limit, SMS stops until tomorrow — Telegram codes, Google and Facebook keep working.',
+    lgCapToday: '{n} sent today', lgSaveCap: 'Save limit',
     lgVerified: 'Verified {d}', lgNotTested: 'Not tested yet', lgFailed: 'Last test failed', lgSaved: 'Saved', lgTesting: 'Testing…'},
   km: {i_logins: 'ការចូល និង SMS', lgDesc: 'សម្រាប់អ្នកគ្រប់គ្រងកំពូលប៉ុណ្ណោះ។ កូនសោត្រូវបានអ៊ិនគ្រីប ហើយមិនបង្ហាញម្តងទៀតទេ — មានតែ 4 តួចុងក្រោយ។',
     lgSMS: 'ការចូលតាម SMS (លេខកូដ OTP)', lgSMSActive: 'SMS', lgFB: 'ការចូលតាម Facebook', lgSrc: 'ការកំណត់ពី', lgOn: 'បើក', lgOff: 'បិទ',
@@ -36,6 +42,12 @@ addStrings({
     lgGGRedirects: 'Authorized redirect URIs — បន្ថែមទាំងអស់នេះក្នុង OAuth client', lgGGOrigins: 'Authorized JavaScript origins', lgSaveGG: 'រក្សាទុកការកំណត់ Google', lgTestGG: 'សាកល្បង Client ID និង Secret',
     lgAP: 'Sign in with Apple — កម្មវិធី iPhone (ពេលក្រោយ)', lgAPNote: 'សម្រាប់តែកម្មវិធី iPhone ប៉ុណ្ណោះ។ គ្មានប៊ូតុង Apple នៅលើគេហទំព័រទេ។ បើកពេលកម្មវិធី Flutter រួចរាល់ និងមានគណនី Apple Developer។',
     lgAPEnable: 'អនុញ្ញាត Sign in with Apple ក្នុងកម្មវិធី iPhone', lgAPIDs: 'Bundle ID របស់កម្មវិធី iPhone', lgSaveAP: 'រក្សាទុកការកំណត់ Apple',
+    lgTG: 'លេខកូដចូលតាម Telegram (Telegram Gateway)', lgTGDesc: 'សន្សំ SMS៖ លេខកូដត្រូវផ្ញើទៅគណនី Telegram របស់លេខនោះមុន (ប្រហែល $0.01)។ SMS ប្រើតែពេលលេខគ្មាន Telegram ឬអ្នកប្រើចុច «ផ្ញើតាម SMS»។',
+    lgTGEnable: 'ផ្ញើលេខកូដចូលតាម Telegram មុន', lgTGToken: 'API token', lgTGKeep: 'បានរក្សាទុក — បញ្ចប់ដោយ {h}។ ទុកទទេដើម្បីរក្សាដដែល។', lgTGNew: 'gateway.telegram.org → Account → API',
+    lgTGHelp: 'ចូល gateway.telegram.org ដោយលេខ Telegram ម្ចាស់ Phsar បញ្ចូលសមតុល្យ រួចចម្លង API token។ ការសាកល្បងទៅលេខខ្លួនឯងគឺឥតគិតថ្លៃ។',
+    lgSaveTG: 'រក្សាទុកការកំណត់ Telegram', lgTestTG: 'ផ្ញើលេខកូដសាកល្បងតាម Telegram', lgTGToday: 'លេខកូដ Telegram ថ្ងៃនេះ', lgSMSToday: 'លេខកូដ SMS ថ្ងៃនេះ',
+    lgCap: 'កំណត់ SMS ក្នុងមួយថ្ងៃ (ទាំង Phsar)', lgCapHint: '0 = គ្មានកំណត់។ អ្នកគ្រប់គ្រងកំពូលទទួលការជូនដំណឹងនៅ 80%។ ពេលដល់កំណត់ SMS ឈប់រហូតដល់ថ្ងៃស្អែក — Telegram, Google និង Facebook នៅដំណើរការ។',
+    lgCapToday: 'បានផ្ញើ {n} ថ្ងៃនេះ', lgSaveCap: 'រក្សាទុកកំណត់',
     lgVerified: 'បានផ្ទៀងផ្ទាត់ {d}', lgNotTested: 'មិនទាន់សាកល្បង', lgFailed: 'ការសាកល្បងចុងក្រោយបរាជ័យ', lgSaved: 'បានរក្សាទុក', lgTesting: 'កំពុងសាកល្បង…'},
   zh: {i_logins: '登录与短信', lgDesc: '仅限超级管理员。密钥在服务器上加密保存，保存后不再显示——只显示最后 4 位。',
     lgSMS: '短信登录（验证码）', lgSMSActive: '短信', lgFB: 'Facebook 登录', lgSrc: '设置来源', lgOn: '开启', lgOff: '关闭',
@@ -54,6 +66,12 @@ addStrings({
     lgGGRedirects: 'Authorized redirect URIs——请在 OAuth client 中全部添加', lgGGOrigins: 'Authorized JavaScript origins', lgSaveGG: '保存 Google 设置', lgTestGG: '测试 Client ID 和 Secret',
     lgAP: 'Sign in with Apple——iPhone App（以后）', lgAPNote: '仅用于 iPhone App，网站上没有 Apple 按钮。等 Flutter App 完成并有 Apple Developer 账号后再开启。',
     lgAPEnable: '允许在 iPhone App 中使用 Sign in with Apple', lgAPIDs: 'iPhone App 的 Bundle ID', lgSaveAP: '保存 Apple 设置',
+    lgTG: 'Telegram 登录验证码（Telegram Gateway）', lgTGDesc: '节省短信：验证码先发送到该手机号的 Telegram 账号（每条约 $0.01）。只有号码没有 Telegram，或用户点击“用短信发送”时才发短信。',
+    lgTGEnable: '登录验证码优先通过 Telegram 发送', lgTGToken: 'API token', lgTGKeep: '已保存——以 {h} 结尾。留空则保持不变。', lgTGNew: 'gateway.telegram.org → Account → API',
+    lgTGHelp: '用 Phsar 所有者的 Telegram 号码登录 gateway.telegram.org，充值后复制 API token。发送到自己号码的测试免费。',
+    lgSaveTG: '保存 Telegram 设置', lgTestTG: '通过 Telegram 发送测试验证码', lgTGToday: '今日 Telegram 验证码', lgSMSToday: '今日短信验证码',
+    lgCap: '每日短信上限（整个 Phsar）', lgCapHint: '0 = 不限。达到 80% 时通知超级管理员。达到上限后短信停到明天——Telegram 验证码、Google 和 Facebook 不受影响。',
+    lgCapToday: '今日已发送 {n} 条', lgSaveCap: '保存上限',
     lgVerified: '已验证 {d}', lgNotTested: '尚未测试', lgFailed: '上次测试失败', lgSaved: '已保存', lgTesting: '正在测试…'},
 });
 
@@ -69,7 +87,7 @@ function lgConn(x) {
 }
 
 function drawLogins() {
-  const d = LG.data, s = d.sms, f = d.facebook, g = d.google, ap = d.apple;
+  const d = LG.data, s = d.sms, f = d.facebook, g = d.google, ap = d.apple, tg = d.tg_gateway || {}, lim = d.otp_limits || {};
   const modes = [['off', 'lgModeOff', 'lgModeOffSub'], ['plasgate', 'lgModePG', 'lgModePGSub']].concat(d.production ? [] : [['log', 'lgModeLog', 'lgModeLogSub']]);
   const radio = ([v, l, sub]) => `<label class="opt"><input type="radio" name="lgMode" value="${v}" ${s.mode === v ? 'checked' : ''}><span><b>${t(l)}</b><small class="muted">${t(sub)}</small></span></label>`;
   const code = id => `<label>${t('gwCode')}<input id="${id}" name="mfa_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="max-width:180px"></label>`;
@@ -77,11 +95,26 @@ function drawLogins() {
   const smsLabel = {off: t('lgOff'), plasgate: 'PlasGate', log: 'Log'}[s.active] || s.active;
   $('#app').innerHTML = shell(`${pageHead(t('i_integrations'), t('intDesc'))}${intTabs('logins')}
     <div class="kpis">
+      <div class="kpi"><span>Telegram</span><b style="font-size:20px">${t(tg.active ? 'lgOn' : 'lgOff')}</b></div>
       <div class="kpi"><span>${t('lgSMSActive')}</span><b style="font-size:20px">${esc(smsLabel)}</b></div>
-      <div class="kpi"><span>${t('lgSrc')}</span><b style="font-size:20px">${t(s.source === 'admin' ? 'gwSrcAdmin' : 'gwSrcEnv')}</b></div>
+      <div class="kpi"><span>${t('lgTGToday')}</span><b style="font-size:20px">${lim.telegram_today || 0}</b></div>
+      <div class="kpi"><span>${t('lgSMSToday')}</span><b style="font-size:20px">${lim.sms_today || 0}${lim.sms_daily_cap ? ` <span class="muted" style="font-size:14px">/ ${lim.sms_daily_cap}</span>` : ''}</b></div>
       <div class="kpi"><span>${t('lgGG')}</span><b style="font-size:20px">${t(g.active ? 'lgOn' : 'lgOff')}</b></div>
       <div class="kpi"><span>${t('lgFB')}</span><b style="font-size:20px">${t(f.active ? 'lgOn' : 'lgOff')}</b></div>
     </div>
+    <section class="panel" id="lgTGForm"><div class="ph"><h2>${t('lgTG')}</h2>${tg.key_set ? `<span class="chip ${tg.verified_at ? 'ok' : 'warn'}">${esc(lgConn(tg))}</span>` : ''}</div>
+      <div style="padding:16px 18px;display:flex;flex-direction:column;gap:14px">
+        <p class="muted">${t('lgTGDesc')}</p>
+        <label class="opt" style="flex-direction:row;align-items:center"><input type="checkbox" id="lgTGOn" ${tg.enabled ? 'checked' : ''} style="width:18px;height:18px;min-height:0;flex:none;accent-color:var(--pink)"><span><b>${t('lgTGEnable')}</b></span></label>
+        <label>${t('lgTGToken')}<input id="lgTGToken" name="token" type="password" autocomplete="new-password" spellcheck="false" placeholder="${esc(tg.key_set ? t('lgTGKeep', {h: '…' + tg.key_hint}) : t('lgTGNew'))}" style="max-width:420px"><small class="muted" style="font-weight:400">${t('lgTGHelp')} <a href="https://gateway.telegram.org/account/api" target="_blank" rel="noopener noreferrer">gateway.telegram.org ↗</a></small></label>
+        <p class="muted small">${t('gwCodeHint')}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">${code('lgCode5')}
+          <button class="primary" id="lgSaveTG" type="button">${t('lgSaveTG')}</button></div>
+        ${tg.key_set ? `<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px">
+          <label>${t('lgTestPhone')}<input id="lgTGTestPhone" name="test_phone" inputmode="tel" placeholder="012 345 678" style="max-width:200px"></label>
+          <button type="button" id="lgTestTG">${t('lgTestTG')}</button></div>` : ''}
+        ${result(tg.last_test)}
+      </div></section>
     <section class="panel" id="lgSMSForm"><div class="ph"><h2>${t('lgSMS')}</h2>${s.key_set ? `<span class="chip ${s.verified_at ? 'ok' : 'warn'}">${esc(lgConn(s))}</span>` : ''}</div>
       <div style="padding:16px 18px;display:flex;flex-direction:column;gap:14px">
         ${s.source === 'env' ? `<div class="banner info">${t('lgEnvNote', {m: esc(s.env_mode)})}</div>` : ''}
@@ -99,6 +132,10 @@ function drawLogins() {
           <label>${t('lgTestPhone')}<input id="lgTestPhone" name="test_phone" inputmode="tel" placeholder="012 345 678" style="max-width:200px"></label>
           <button type="button" id="lgTestSMS">${t('lgTestSMS')}</button><span class="muted small">${t('lgTestCost')}</span></div>` : ''}
         ${result(s.last_test)}
+        <div id="lgCapForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px">
+          <label>${t('lgCap')}<input id="lgCap" name="sms_daily_cap" inputmode="numeric" value="${lim.sms_daily_cap ?? ''}" style="max-width:160px"><small class="muted" style="font-weight:400">${t('lgCapToday', {n: lim.sms_today || 0})}</small></label>
+          <button type="button" id="lgSaveCap">${t('lgSaveCap')}</button>
+          <p class="muted small" style="flex-basis:100%;margin:0">${t('lgCapHint')}</p></div>
       </div></section>
     <section class="panel" id="lgGGForm"><div class="ph"><h2>${t('lgGG')}</h2>${g.key_set ? `<span class="chip ${g.verified_at ? 'ok' : 'warn'}">${esc(lgConn(g))}</span>` : ''}</div>
       <div style="padding:16px 18px;display:flex;flex-direction:column;gap:14px">
@@ -161,6 +198,21 @@ function drawLogins() {
     const b = $('#lgTestSMS'); b.disabled = true; b.textContent = t('lgTesting');
     try { await api('/admin/api/integrations/sms/test', {method: 'POST', body: {phone: $('#lgTestPhone').value}}); LG.data = await api('/admin/api/integrations'); drawLogins(); }
     catch (e) { fail(e, 'lgSMSForm'); b.disabled = false; b.textContent = t('lgTestSMS'); }
+  };
+  $('#lgSaveTG').onclick = async () => {
+    clear('lgTGForm');
+    const body = {enabled: $('#lgTGOn').checked, mfa_code: $('#lgCode5').value};
+    if ($('#lgTGToken').value.trim()) body.token = $('#lgTGToken').value.trim();
+    try { LG.data = await api('/admin/api/integrations/tg-gateway', {method: 'PUT', body}); toast(t('lgSaved')); drawLogins(); } catch (e) { fail(e, 'lgTGForm'); }
+  };
+  if ($('#lgTestTG')) $('#lgTestTG').onclick = async () => {
+    const b = $('#lgTestTG'); b.disabled = true; b.textContent = t('lgTesting');
+    try { await api('/admin/api/integrations/tg-gateway/test', {method: 'POST', body: {phone: $('#lgTGTestPhone').value}}); LG.data = await api('/admin/api/integrations'); drawLogins(); }
+    catch (e) { fail(e, 'lgTGForm'); b.disabled = false; b.textContent = t('lgTestTG'); }
+  };
+  $('#lgSaveCap').onclick = async () => {
+    clear('lgCapForm');
+    try { LG.data = await api('/admin/api/integrations/otp-limits', {method: 'PUT', body: {sms_daily_cap: Number($('#lgCap').value || 0)}}); toast(t('lgSaved')); drawLogins(); } catch (e) { fail(e, 'lgCapForm'); }
   };
   $('#lgCopy').onclick = async () => { try { await navigator.clipboard.writeText(f.redirect_uris.join('\n')); toast(t('copied')); } catch {} };
   $('#lgSaveFB').onclick = async () => {

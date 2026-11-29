@@ -14,6 +14,11 @@ func init() {
 			"km": {"ការជូនដំណឹងសាកល្បង ✅", "ការជូនដំណឹង និងសំឡេងដំណើរការលើឧបករណ៍នេះ។"},
 			"zh": {"测试通知 ✅", "此设备的通知和提示音工作正常。"},
 		},
+		"admin.sms_cap": {
+			"en": {"SMS login codes almost used up today", "{note} SMS codes sent today. At the limit, SMS stops until tomorrow (Telegram codes keep working). Change it in Integrations."},
+			"km": {"លេខកូដ SMS ថ្ងៃនេះជិតអស់ហើយ", "បានផ្ញើ SMS {note} ថ្ងៃនេះ។ ពេលដល់កំណត់ SMS នឹងឈប់រហូតដល់ថ្ងៃស្អែក (លេខកូដ Telegram នៅដំណើរការ)។"},
+			"zh": {"今日短信验证码即将用完", "今日已发送 {note} 条短信验证码。达到上限后短信将停到明天（Telegram 验证码不受影响）。可在“集成”中修改。"},
+		},
 		"admin.store_review": {
 			"en": {"New store to verify", "{store} is waiting for verification."},
 			"km": {"ហាងថ្មីត្រូវផ្ទៀងផ្ទាត់", "{store} កំពុងរង់ចាំការផ្ទៀងផ្ទាត់។"},

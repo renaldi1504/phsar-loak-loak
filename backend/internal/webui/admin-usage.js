@@ -59,8 +59,8 @@ addStrings({
 });
 
 const USG = {data: null};
-const USG_NAMES = {anthropic: 'Anthropic', gemini: 'Gemini', plasgate: 'PlasGate SMS', ai: 'AI'};
-const USG_BILLING = {anthropic: 'https://console.anthropic.com/settings/billing', gemini: 'https://aistudio.google.com/usage', plasgate: 'https://cloud.plasgate.com'};
+const USG_NAMES = {anthropic: 'Anthropic', gemini: 'Gemini', plasgate: 'PlasGate SMS', tg_gateway: 'Telegram Gateway', ai: 'AI'};
+const USG_BILLING = {anthropic: 'https://console.anthropic.com/settings/billing', gemini: 'https://aistudio.google.com/usage', plasgate: 'https://cloud.plasgate.com', tg_gateway: 'https://gateway.telegram.org/account'};
 const usgUsd = (v, d = 2) => '$' + Number(v || 0).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 const usgSmall = v => Number(v || 0) > 0 && Number(v) < 0.01 ? '<$0.01' : usgUsd(v);
 const usgNum = v => Number(v || 0).toLocaleString('en-US');
@@ -82,7 +82,7 @@ function drawUsage() {
     <span>${usgNum(p.requests)} ${t('usReq')}${p.failed ? ` · <b style="font-size:13px;color:var(--bad,#c62828)">${usgNum(p.failed)} ${t('usFail')}</b>` : ''}</span>
     <span class="small">${sms ? `${usgNum(p.units)} ${t('usSms')}` : `${usgNum(p.input_tokens)} / ${usgNum(p.output_tokens)} ${t('usTok')}`}</span></div>`;
   const card = pu => {
-    const b = pu.budget, sms = pu.provider === 'plasgate', k = pu.provider;
+    const b = pu.budget, sms = pu.provider === 'plasgate' || pu.provider === 'tg_gateway', k = pu.provider;
     let bal = `<p class="muted">${t('usBalNone')}</p>`;
     if (pu.remaining_usd != null) {
       const total = Number(b.balance_usd) || 0, left = pu.remaining_usd, pct = total > 0 ? Math.max(0, Math.min(100, left / total * 100)) : 0;

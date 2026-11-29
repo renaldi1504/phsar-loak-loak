@@ -11,7 +11,7 @@ db:
 
 # QA otomatis: format, vet, build, unit test, tes integrasi semua alur, JS, cek rahasia (lihat QA.md)
 qa:
-	./scripts/qa.sh
+	bash ./scripts/qa.sh
 
 # Cek API key & model terjemahan AI (satu kalimat contoh → km & zh)
 translate-test:

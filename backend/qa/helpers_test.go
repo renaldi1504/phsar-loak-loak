@@ -124,6 +124,10 @@ func getEnv(t *testing.T) *env {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// QA membuat ratusan login SMS dalam satu hari: batas SMS harian dimatikan (diuji sendiri di TestOTPSavings).
+	if _, err := pool.Exec(ctx, `INSERT INTO platform_settings (key, value) VALUES ('otp_limits', '{"sms_daily_cap":0}')`); err != nil {
+		t.Fatal(err)
+	}
 	cfg := config.Config{
 		Env: "development", PublicBaseURL: "http://qa.local", DatabaseURL: dbURL, DefaultLang: "en", LogLevel: "error",
 		JWTSecret: "qa-secret-0123456789-0123456789-0123456789", TelegramMode: "off", SMSProvider: "log",

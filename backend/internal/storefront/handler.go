@@ -35,7 +35,7 @@ var files embed.FS
 
 // LoginState: login SMS & Facebook tersedia atau tidak (auth.Service).
 type LoginState interface {
-	SMSEnabled(ctx context.Context) bool
+	PhoneLoginEnabled(ctx context.Context) bool
 	FacebookEnabled(ctx context.Context) bool
 	GoogleEnabled(ctx context.Context) bool
 }
@@ -567,7 +567,7 @@ func (h *Handler) shopPage(mode string) handlerFunc {
 			p.Active = "orders"
 		}
 		w.Header().Set("Cache-Control", "no-store")
-		p.Data = shopData{Mode: mode, OrderNo: chi.URLParam(r, "no"), TelegramLogin: h.TelegramLogin, Test: h.Payments != nil && h.Payments.Test(r.Context()), SMS: h.Logins != nil && h.Logins.SMSEnabled(r.Context()), FB: h.Logins != nil && h.Logins.FacebookEnabled(r.Context()), GG: h.Logins != nil && h.Logins.GoogleEnabled(r.Context()), Closed: h.prelaunch(r.Context())}
+		p.Data = shopData{Mode: mode, OrderNo: chi.URLParam(r, "no"), TelegramLogin: h.TelegramLogin, Test: h.Payments != nil && h.Payments.Test(r.Context()), SMS: h.Logins != nil && h.Logins.PhoneLoginEnabled(r.Context()), FB: h.Logins != nil && h.Logins.FacebookEnabled(r.Context()), GG: h.Logins != nil && h.Logins.GoogleEnabled(r.Context()), Closed: h.prelaunch(r.Context())}
 		return "shop", http.StatusOK, nil
 	}
 }
