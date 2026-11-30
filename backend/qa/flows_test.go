@@ -278,7 +278,6 @@ func TestProducts(t *testing.T) {
 			{"varian dobel", "variants[1].options", map[string]any{"variants": []any{map[string]any{"options": []string{"Red", "M"}, "price": "5", "stock_qty": 1}, map[string]any{"options": []string{"red", "m"}, "price": "5", "stock_qty": 1}}}},
 			{"foto dikirim sebagai video", "media[0]", map[string]any{"media": []any{map[string]any{"key": jpg.str("key"), "kind": "video"}}}},
 			{"dua video", "media", map[string]any{"media": []any{map[string]any{"key": mp4.str("key"), "kind": "video"}, map[string]any{"key": mov.str("key"), "kind": "video"}}}},
-			{"kirim tanpa video", "media", map[string]any{"media": []any{map[string]any{"key": jpg.str("key"), "kind": "photo"}}, "submit": true}},
 			{"kirim tanpa foto", "media", map[string]any{"media": []any{map[string]any{"key": mp4.str("key"), "kind": "video"}}, "submit": true}},
 		}
 		for _, c := range cases {

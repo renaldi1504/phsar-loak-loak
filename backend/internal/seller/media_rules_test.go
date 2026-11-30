@@ -2,7 +2,7 @@ package seller
 
 import "testing"
 
-// Video opsional: produk foto-saja boleh, asal fotonya cukup (minPhotosNoVideo).
+// Video opsional: cukup 1 foto (sampul); video tidak wajib.
 func TestCheckSubmissionVideoOptional(t *testing.T) {
 	media := func(kinds ...string) []MediaInput {
 		out := make([]MediaInput, len(kinds))
@@ -19,11 +19,11 @@ func TestCheckSubmissionVideoOptional(t *testing.T) {
 	}{
 		{"video + 1 foto", "new", []string{"video", "photo"}, true},
 		{"3 foto tanpa video", "new", []string{"photo", "photo", "photo"}, true},
-		{"2 foto tanpa video", "new", []string{"photo", "photo"}, false},
+		{"1 foto tanpa video", "new", []string{"photo"}, true},
 		{"video saja", "new", []string{"video"}, false},
 		{"kosong", "new", nil, false},
-		{"bekas tanpa foto cacat", "used_good", []string{"photo", "photo", "photo"}, false},
-		{"bekas lengkap tanpa video", "used_good", []string{"photo", "photo", "photo", "defect_photo"}, true},
+		{"bekas tanpa foto cacat", "used_good", []string{"photo"}, false},
+		{"bekas lengkap tanpa video", "used_good", []string{"photo", "defect_photo"}, true},
 	}
 	for _, c := range cases {
 		err := checkSubmission(ProductInput{Condition: c.cond, Media: media(c.kinds...)})

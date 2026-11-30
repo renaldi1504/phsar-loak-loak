@@ -32,17 +32,15 @@ var (
 
 // Aturan minimal saat produk dikirim ke moderasi.
 const (
-	// Video tidak wajib (banyak seller hanya punya foto) tapi sangat disarankan:
-	// produk tanpa video harus punya foto lebih banyak supaya pembeli tetap yakin.
-	minPhotosNoVideo = 3
-	maxPhotos        = 9
-	maxDefects       = 6
-	maxOptions       = 3
-	maxValues        = 30
-	maxVariants      = 100
-	maxPrice         = 100000
-	maxStock         = 100000
-	maxDescRunes     = 5000
+	// Video tidak wajib (banyak seller hanya punya foto); cukup 1 foto sebagai sampul.
+	maxPhotos    = 9
+	maxDefects   = 6
+	maxOptions   = 3
+	maxValues    = 30
+	maxVariants  = 100
+	maxPrice     = 100000
+	maxStock     = 100000
+	maxDescRunes = 5000
 )
 
 var (
@@ -422,9 +420,6 @@ func checkSubmission(in ProductInput) error {
 	}
 	if counts["photo"] == 0 {
 		return invalid("media", "tambahkan minimal satu foto (dipakai sebagai sampul)")
-	}
-	if counts["video"] == 0 && counts["photo"] < minPhotosNoVideo {
-		return invalid("media", fmt.Sprintf("tanpa video, tambahkan minimal %d foto dari sudut berbeda", minPhotosNoVideo))
 	}
 	if needsDefectPhoto[in.Condition] && counts["defect_photo"] == 0 {
 		return invalid("media", "barang bekas wajib punya foto bagian yang lecet/rusak")
